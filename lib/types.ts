@@ -19,6 +19,8 @@ export type Booking = {
   id: string;
   slot_id: string;
   candidate_name: string;
+  candidate_phone: string | null;
+  candidate_email: string | null;
   position: string;
   created_at: string;
   schedule_slots: {
