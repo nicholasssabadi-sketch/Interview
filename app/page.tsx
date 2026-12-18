@@ -13,6 +13,8 @@ export default function CandidatePage() {
   const [step, setStep] = useState<Step>('form');
   const [positions, setPositions] = useState<Position[]>([]);
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [positionId, setPositionId] = useState('');
 
   const [slots, setSlots] = useState<SlotAvailability[]>([]);
@@ -40,7 +42,7 @@ export default function CandidatePage() {
 
   function handleStartSchedule(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !positionId) return;
+    if (!name.trim() || !positionId || !phone.trim() || !email.trim()) return;
     loadSlots();
     setStep('schedule');
   }
@@ -72,6 +74,8 @@ export default function CandidatePage() {
     const { error } = await supabase.rpc('book_slot', {
       p_slot_id: selectedSlotId,
       p_candidate_name: name.trim(),
+      p_candidate_phone: phone.trim(),
+      p_candidate_email: email.trim(),
       p_position: positionName,
     });
     setSubmitting(false);
@@ -121,6 +125,28 @@ export default function CandidatePage() {
                   </option>
                 ))}
               </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Nomor Telepon</label>
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                placeholder="08xxxxxxxxxx"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                placeholder="nama@email.com"
+              />
             </div>
             <button
               type="submit"
@@ -189,6 +215,8 @@ export default function CandidatePage() {
                 <div className="text-sm text-gray-600 space-y-1">
                   <div>Nama: <span className="font-medium text-gray-800">{name}</span></div>
                   <div>Posisi: <span className="font-medium text-gray-800">{positions.find((p) => p.id === positionId)?.name}</span></div>
+                  <div>Nomor Telepon: <span className="font-medium text-gray-800">{phone}</span></div>
+                  <div>Email: <span className="font-medium text-gray-800">{email}</span></div>
                   <div>
                     Jadwal:{' '}
                     <span className="font-medium text-gray-800">
