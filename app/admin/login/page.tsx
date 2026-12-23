@@ -35,7 +35,10 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
       <form onSubmit={handleSubmit} className="card w-full max-w-sm p-6 space-y-4">
-        <h1 className="text-lg font-bold text-gray-900">Login Admin HR</h1>
+        <div className="text-center space-y-2">
+          <img src="/logo.png" alt="PT. Saras Subur Abadi" className="h-16 w-auto mx-auto" />
+          <h1 className="text-lg font-bold text-gray-900">Login Admin HR</h1>
+        </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
           <input
