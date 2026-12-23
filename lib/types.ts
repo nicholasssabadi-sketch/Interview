@@ -54,3 +54,12 @@ export const BULAN = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
 ];
+
+export const HARI_PANJANG = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+// '2027-01-05' -> 'Selasa, 5 Januari 2027'
+export function formatDateLong(key: string) {
+  const [y, m, d] = key.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${HARI_PANJANG[dt.getDay()]}, ${d} ${BULAN[m - 1]} ${y}`;
+}
