@@ -260,7 +260,7 @@ export default function CandidatePage() {
                     required
                     autoComplete="tel"
                     className="input"
-                    placeholder="08xxxxxxxxxx"
+                    placeholder="628xxxxxxxxxx"
                   />
                 </div>
                 <div>
